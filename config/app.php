@@ -123,4 +123,16 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Initial Administrator
+    |--------------------------------------------------------------------------
+    |
+    | The first login with this address creates the initial Admin account.
+    | Read it through config(), never env(): env() is null once config is cached.
+    |
+    */
+
+    'admin_email' => strtolower(trim((string) env('ADMIN_EMAIL', ''))),
+
 ];
