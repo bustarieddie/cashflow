@@ -18,6 +18,7 @@ class ReceiptUploadTest extends TestCase
     #[TestWith(['expense'])]
     public function test_camera_is_offered_and_a_photo_is_saved(string $type): void
     {
+        Storage::fake('local');
         Storage::fake('public');
         $this->actingAs(User::factory()->create());
 
@@ -34,7 +35,8 @@ class ReceiptUploadTest extends TestCase
 
         $transaction = Transaction::sole();
         $this->assertSame('receipt-1.jpg', $transaction->receipt_original_name);
-        Storage::disk('public')->assertExists($transaction->receipt_path);
+        Storage::disk('local')->assertExists($transaction->receipt_path);
+        Storage::disk('public')->assertMissing($transaction->receipt_path);
     }
 
     public function test_transfers_keep_the_plain_file_upload(): void
